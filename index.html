@@ -14,7 +14,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 20% 18%, #1f2b3a 0%, #090d14 55%, #030508 100%);
+      background: radial-gradient(circle at 22% 18%, #6e191f 0%, #3b0b10 56%, #1c0407 100%);
       overflow: hidden;
     }
 
@@ -49,9 +49,9 @@
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(255, 240, 185, 0.55) 0%,
-        rgba(255, 215, 130, 0.22) 28%,
-        rgba(255, 215, 130, 0) 68%
+        rgba(255, 242, 195, 0.52) 0%,
+        rgba(255, 214, 128, 0.2) 30%,
+        rgba(255, 214, 128, 0) 68%
       );
     }
 
@@ -59,7 +59,7 @@
       position: relative;
       width: 48px;
       height: 48px;
-      background: #fff7dc;
+      background: #fff8de;
       clip-path: polygon(
         50% 0%, 60% 38%, 100% 50%, 60% 62%,
         50% 100%, 40% 62%, 0% 50%, 40% 38%
@@ -70,7 +70,7 @@
     @keyframes starPulse {
       0%, 100% {
         transform: scale(0.95);
-        opacity: 0.82;
+        opacity: 0.84;
       }
       50% {
         transform: scale(1.1);
@@ -97,7 +97,7 @@
       height: auto;
       object-fit: contain;
       border-radius: 8px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
     }
 
     .audio-btn {
@@ -107,9 +107,9 @@
       z-index: 10;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      background-color: rgba(0, 0, 0, 0.6);
-      color: #ffffff;
+      border: 1px solid rgba(255, 245, 220, 0.45);
+      background-color: rgba(24, 5, 8, 0.68);
+      color: #fffaf0;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 14px;
       line-height: 1.2;
@@ -124,8 +124,8 @@
     }
 
     .audio-btn:hover {
-      background-color: rgba(0, 0, 0, 0.82);
-      border-color: rgba(255, 255, 255, 0.75);
+      background-color: rgba(42, 8, 13, 0.88);
+      border-color: rgba(255, 245, 220, 0.8);
       transform: scale(1.03);
     }
 
@@ -160,7 +160,7 @@
     <div class="star-shape"></div>
   </div>
 
-  <!-- Falling snow canvas -->
+  <!-- Gentle falling snowflakes canvas -->
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <div class="stage">
@@ -225,6 +225,52 @@
       }
     });
 
-    // Gentle falling snowflakes
+    // Gentle falling snowflakes with soft horizontal sway
     const canvas = document.getElementById("snow");
     const ctx = canvas.getContext("2d");
+    let width, height, flakes, tick = 0;
+
+    function initSnow() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(95, Math.floor(width / 14));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.9,
+        speed: Math.random() * 0.45 + 0.2,
+        swayAmp: Math.random() * 0.45 + 0.15,
+        swayFreq: Math.random() * 0.015 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.5 + 0.3
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      tick += 1;
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 242, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
+
+        if (f.y > height + 6) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 6) f.x = -6;
+        if (f.x < -6) f.x = width + 6;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", initSnow);
+    initSnow();
+    drawSnow();
+  </script>
+</body>
+</html>
