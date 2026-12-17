@@ -41,31 +41,46 @@
       top: 18px;
       right: 18px;
       z-index: 10;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background-color: rgba(0, 0, 0, 0.55);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background-color: rgba(0, 0, 0, 0.6);
       color: #ffffff;
-      font-size: 16px;
-      line-height: 1;
-      display: flex;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.2;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 9px;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .audio-btn:hover {
-      background-color: rgba(0, 0, 0, 0.78);
-      border-color: rgba(255, 255, 255, 0.7);
-      transform: scale(1.05);
+      background-color: rgba(0, 0, 0, 0.82);
+      border-color: rgba(255, 255, 255, 0.75);
+      transform: scale(1.03);
     }
 
     .audio-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
+    }
+
+    .audio-icon {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .audio-btn {
+        top: 12px;
+        right: 12px;
+        font-size: 12px;
+        padding: 8px 14px;
+      }
     }
   </style>
 </head>
@@ -79,10 +94,11 @@
       id="audioToggle"
       class="audio-btn"
       type="button"
-      aria-label="Play or pause music"
+      aria-label="Play or pause Italian Christmas music"
       aria-pressed="false"
     >
-      <span id="audioIcon">&#9654;</span>
+      <span id="audioIcon" class="audio-icon">&#9654;</span>
+      <span id="audioLabel">Enjoy the card with some Italian Christmas music!</span>
     </button>
   </div>
 
@@ -92,10 +108,14 @@
     const audio = document.getElementById("bgMusic");
     const btn = document.getElementById("audioToggle");
     const icon = document.getElementById("audioIcon");
+    const label = document.getElementById("audioLabel");
 
     function setPlayingUI(isPlaying) {
       btn.setAttribute("aria-pressed", String(isPlaying));
       icon.innerHTML = isPlaying ? "&#10073;&#10073;" : "&#9654;";
+      label.textContent = isPlaying
+        ? "Pause music"
+        : "Enjoy the card with some Italian Christmas music!";
     }
 
     async function toggleAudio() {
